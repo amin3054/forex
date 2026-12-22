@@ -1,8 +1,8 @@
 # وضعیت پیاده‌سازی
 
 **آخرین به‌روزرسانی:** 2026-12-22
-**فاز جاری:** آماده‌سازی انتشار متن‌بازِ رابط ایستا؛ انتشار عمومی/زنده هنوز انجام نشده است.
-**وضعیت:** تغییرات در working tree محلی هستند و هنوز commit/push نشده‌اند. مخزن GitHub `amin3054/forex` هنوز خصوصی است. انتشار Cloudflare Pages، URL زنده و آزمون میزبان نهایی تأیید نشده‌اند.
+**فاز جاری:** کد متن‌باز منتشر شده؛ استقرار ایستای عمومی در Cloudflare Pages منتظر تأیید حساب مقصد است.
+**وضعیت:** مخزن [`amin3054/forex`](https://github.com/amin3054/forex) عمومی و MIT-licensed است؛ `main` شامل commit `254f9da` است و checkpoint ثبت شده. رابط Cloudflare Pages هنوز deploy نشده و URL زنده تأیید نشده است.
 
 ## آنچه آماده است
 
@@ -20,6 +20,8 @@ README فارسی، مجوز MIT، دستورالعمل سهمیهٔ Pages Free 
 | Web | ۲ آزمون Vitest موفق |
 | Worker | Wrangler `--dry-run` موفق؛ deploy انجام نشد و bindingها local هستند |
 | رابط | Vite production build موفق؛ خروجی `apps/web/dist` ساخته شد |
+| Webdev | static build contract با نصب frozen-lockfile و خروجی `apps/web/dist` ثبت شد؛ `auto_publish=false` باقی ماند |
+| نمایش | Preview فارسی RTL در desktop (1280×800) و mobile (390×844) بصری بررسی شد |
 | Git diff | فاصلهٔ انتهایی در `requirements.md` اصلاح شد؛ `git diff --check` پس از اصلاح موفق شد |
 
 تست‌های فوق تست محلی هستند، نه اثبات اتصال به feed/API واقعی یا production. بررسی HTTP در Cloudflare Pages، deep-link روی میزبان واقعی و پاسخ زندهٔ `/api/*` تا زمان deploy انجام نشده است.
@@ -28,7 +30,7 @@ README فارسی، مجوز MIT، دستورالعمل سهمیهٔ Pages Free 
 
 Cloudflare Pages هنوز منتشر نشده است. اتصال API مجاز Cloudflare احراز شده، اما برچسب حساب قابل‌دسترسی با مالکیت مورد انتظار پروژه تطابق روشنی ندارد؛ فهرست/ساخت پروژه یا deploy انجام نشده تا حساب مقصد تأیید شود. پس از رفع این ابهام فقط Direct Upload فایل استاتیک و تست URL واقعی انجام شود. این روش برای جلوگیری از auto-deploy روی push انتخاب شده و به Git Integration قابل تبدیل نیست.
 
-تا این لحظه هیچ commit/push متن‌باز یا تغییر visibility انجام نشده است. Build/testها و `git diff --check` موفق‌اند؛ پیش از push باید `origin/main` تازه دریافت و بدون force ادغام شود و فقط فایل‌های موردنظر این پروژه وارد commit شوند.
+کد و مجوز MIT اکنون در GitHub عمومی‌اند؛ checkpoint ذخیره شده است اما این رویداد Pages را منتشر نمی‌کند. Pushهای بعدی به‌تنهایی باعث استقرار Pages نمی‌شوند.
 
 API/Worker، ورود مدیر، feedهای دارای مجوز، تقویم زنده، Workers AI، MT5، R2 و backup هفت‌نسخه‌ای هنوز فعال یا آزموده نشده‌اند. D1 تولیدی، migration راه‌دور، ingest زنده، ایمیل و عملیات معاملاتی انجام نشده‌اند. آزمون واقعی Windows/MT5/MetaEditor و restore staging انجام نشده است.
 
