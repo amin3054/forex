@@ -49,7 +49,7 @@ export function OverviewPage({ apiHealth, previewStatus, onRefresh }: OverviewPa
 
       <section className="metric-row" aria-label="وضعیت سامانه">
         <article className="metric-card metric-card--accent">
-          <div className="metric-card__top"><span>API محلی</span><Activity size={16} /></div>
+          <div className="metric-card__top"><span>اتصال API</span><Activity size={16} /></div>
           <strong>{apiLabel}</strong>
           <span className={`metric-foot${apiHealth === 'online' ? ' metric-foot--positive' : ''}`}><i className="status-dot" /> سلامت سرویس</span>
         </article>

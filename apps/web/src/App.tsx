@@ -23,6 +23,7 @@ export default function App() {
   const [loginOpen, setLoginOpen] = useState(false);
   const [lastChecked, setLastChecked] = useState<number | null>(null);
   const navigate = useNavigate();
+  const loginEnabled = apiHealth === 'online' && previewStatus?.mode !== 'read-only';
 
   const refreshStatus = useCallback(async () => {
     setApiHealth('checking');
@@ -68,6 +69,7 @@ export default function App() {
   return (
     <AppShell
       apiHealth={apiHealth}
+      loginEnabled={loginEnabled}
       previewMode={previewStatus?.mode === 'read-only'}
       onRefresh={() => void refreshStatus()}
       onLogin={() => setLoginOpen(true)}
@@ -76,12 +78,12 @@ export default function App() {
     >
       <Routes>
         <Route path="/" element={<OverviewPage apiHealth={apiHealth} previewStatus={previewStatus} onRefresh={() => void refreshStatus()} />} />
-        <Route path="/stories" element={<StoriesPage authenticated={authenticated} onLogin={() => setLoginOpen(true)} />} />
-        <Route path="/calendar" element={<CalendarPage authenticated={authenticated} onLogin={() => setLoginOpen(true)} />} />
-        <Route path="/markets" element={<MarketsPage authenticated={authenticated} onLogin={() => setLoginOpen(true)} />} />
-        <Route path="/alerts" element={<AlertsPage authenticated={authenticated} onLogin={() => setLoginOpen(true)} />} />
-        <Route path="/sources" element={<SourcesPage authenticated={authenticated} onLogin={() => setLoginOpen(true)} />} />
-        <Route path="/settings" element={<SettingsPage authenticated={authenticated} onLogin={() => setLoginOpen(true)} />} />
+        <Route path="/stories" element={<StoriesPage authenticated={authenticated} loginEnabled={loginEnabled} onLogin={() => setLoginOpen(true)} />} />
+        <Route path="/calendar" element={<CalendarPage authenticated={authenticated} loginEnabled={loginEnabled} onLogin={() => setLoginOpen(true)} />} />
+        <Route path="/markets" element={<MarketsPage authenticated={authenticated} loginEnabled={loginEnabled} onLogin={() => setLoginOpen(true)} />} />
+        <Route path="/alerts" element={<AlertsPage authenticated={authenticated} loginEnabled={loginEnabled} onLogin={() => setLoginOpen(true)} />} />
+        <Route path="/sources" element={<SourcesPage authenticated={authenticated} loginEnabled={loginEnabled} onLogin={() => setLoginOpen(true)} />} />
+        <Route path="/settings" element={<SettingsPage authenticated={authenticated} loginEnabled={loginEnabled} onLogin={() => setLoginOpen(true)} />} />
         <Route path="*" element={<OverviewPage apiHealth={apiHealth} previewStatus={previewStatus} onRefresh={() => void refreshStatus()} />} />
       </Routes>
       <div className="sr-only" aria-live="polite">{health ? `نسخهٔ API ${health.version}` : ''}{lastChecked ? ` آخرین بررسی ${new Intl.DateTimeFormat('fa-IR', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit' }).format(lastChecked)}` : ''}{sessionChecked ? '' : ' نشست در حال بررسی است'}</div>

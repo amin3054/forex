@@ -40,11 +40,11 @@
 - API داده را فقط از D1/adapterهای فعال و مجاز می‌خواند. نبود binding/record، خروجی empty/unconfigured است، نه نمونهٔ جعلی.
 - collector و AI دو مسیر مستقل‌اند. منبع با مجوز/endpoint/rate نامعلوم اجرا نمی‌شود. مدل و quota تا verify و حساب مجاز غیرفعال است.
 - Relay quotes را به Worker محلی/Cloudflare مورد تأیید می‌فرستد؛ قیمت زنده در D1 به‌صورت tick نگهداری نمی‌شود. بازار دادهٔ بیش از ۱۵ ثانیه را stale می‌کند.
-- target production پس از مجوز: Cloudflare Pages برای رابط، Cloudflare Worker/Hono برای API، D1، R2 و Workers AI در free tier؛ staging/production جدا. هیچ Manus server/database جایگزین Cloudflare نیست.
+- انتشار مجاز فعلی: فقط رابط ایستای Vite روی Cloudflare Pages Free با upload مستقیم یک‌باره؛ API هنوز مستقر نیست و مسیرهای `/api/*` پاسخ `API_NOT_DEPLOYED` می‌دهند. هیچ auto-deploy روی Git push یا custom domain فعال نمی‌شود. مراحل بعدی می‌توانند Worker/Hono، D1، R2 و Workers AI را فقط پس از آزمون جداگانهٔ سهمیهٔ رایگان اضافه کنند؛ Production D1 خالی می‌ماند.
 
 ## محیط و راز
 
-`wrangler dev --local` به‌تنهایی، با D1 local؛ هیچ `--remote`, deploy, Pages publish یا resource account اجرا نمی‌شود. Cloudflare bindings, feed secret, e-mail/AI credentials در این workspace موجود نیستند. Deployment configuration فقط پس از خواندن current quotas، ورود مجاز حساب و جداکردن Stage/Production تکمیل خواهد شد. Preview پروژه صرفاً برای دیدن پوستهٔ local development است.
+توسعهٔ API با `wrangler dev --local` و D1 محلی انجام می‌شود؛ migration از راه دور، Worker deploy و service bindings باقی‌مانده خاموش‌اند. رابط ایستا می‌تواند یک‌بار روی Pages Free مستقر شود و دادهٔ زنده/ورود مدیر را ادعا نمی‌کند. Cloudflare bindings، feed secret، ایمیل مدیر و AI live هنوز برای backend پیکربندی نشده‌اند. هر مرحلهٔ backend فقط با آزمون سهمیه، جداسازی Staging/Production و fail-closed اجرا می‌شود.
 
 ## تشخیص و آزمون
 

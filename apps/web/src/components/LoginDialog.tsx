@@ -112,7 +112,7 @@ export function LoginDialog({ onClose, onAuthenticated, previewMode }: LoginDial
 
         {notice ? <p className="form-notice" role="status">{notice}</p> : null}
         {error ? <p className="form-error" role="alert">{error}</p> : null}
-        <div className="dialog-footer"><span className="status-dot status-dot--muted" />ایمیل و TOTP در این پیش‌نمایش محلی غیرفعال‌اند.</div>
+        <div className="dialog-footer"><span className="status-dot status-dot--muted" />ورود فقط پس از اتصال API، Email Service و رازهای لازم فعال می‌شود.</div>
       </section>
     </div>
   );

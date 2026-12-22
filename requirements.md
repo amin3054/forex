@@ -1,6 +1,6 @@
 # نیازمندی‌های محصول — Forex Intelligence Cockpit
 
-**وضعیت:** دامنهٔ پیاده‌سازی تأییدشده؛ انتشار/اتصال زنده انجام نشده است.  
+**وضعیت:** انتشار عمومیِ ایستای رابط به‌صورت رایگان مجاز است؛ API و دادهٔ زنده همچنان غیرفعال‌اند تا مسیر آن‌ها جداگانه آزموده شود.
 **زبان محصول و اسناد:** فارسی، راست‌چین؛ زمان نمایشی `Asia/Tehran`.
 
 ## هدف و کاربر
@@ -33,7 +33,7 @@
 ## API، داده و امنیت
 
 - رابط: React + TypeScript + Vite + Tailwind. API: Hono روی Workers. D1، R2، Workers AI و Pages فقط در زیرساخت Cloudflareِ موردنظر کاربر.
-- توسعه با API Worker و D1 محلی؛ فقط migration محلی مجاز است. هیچ deploy، migration remote، D1/R2 resource یا cron تولیدی در این مرحله انجام نمی‌شود.
+- انتشار رایگانِ رابط ایستا روی Cloudflare Pages مجاز است؛ بدون API function، custom domain، auto-deploy یا صورتحساب. API Worker و D1 در توسعه محلی می‌مانند؛ استقرار backend، migration از راه دور و ingest واقعی تا اعتبارسنجی جداگانهٔ free tier ممنوع است. Production D1 خالی می‌ماند.
 - تمام `/admin`ها session مدیر می‌خواهند. Email OTP کوتاه‌عمر HMACشده؛ TOTP فقط در fallback تعریف‌شده. Session token و OTP خام در D1/log ذخیره نمی‌شوند؛ CSRF محافظت می‌شود؛ secrets فقط در secret manager.
 - Feed/HTML/خبر ورودی، دادهٔ غیرقابل‌اعتماد است، نه دستور. HTML اجرا نمی‌شود، prompt injection هیچ اختیاری ندارد و خروجی AI با schema/provenance بررسی می‌شود.
 - API خطای ساخت‌یافتهٔ فارسی، rate/size/query limit، pagination و log sanitizeشده دارد. endpoint معامله یا arbitrary SQL وجود ندارد.
@@ -50,7 +50,7 @@
 - Free-only: قبل از عملیات، سقف Workers/D1/R2/AI رعایت می‌شود. D1 پنج‌ثانیه‌ای آرشیو نمی‌کند؛ حداکثر کندل ۱ دقیقه ذخیره می‌شود.
 - retention cleanup به‌صورت chunked/idempotent است و هنگام نزدیک‌شدن به سقف write، fail-safe به نوبت بعد موکول می‌شود.
 - طرح backup: ۷ نسخهٔ روزانهٔ رمز‌شده روی R2 خصوصی، ۳۰ روز metadata و restore-test ماهانه فقط روی Staging. D1 export ممکن است queryها را مختل کند؛ زمان‌بندی آن تا آزمون staging خاموش می‌ماند.
-- هیچ GitHub workflow، deploy، resource ابری، ارسال ایمیل واقعی یا اجرای اتوماتیک زمان‌بندی‌شده بدون دسترسی/راز/رضایت مناسب فعال نمی‌شود.
+- انتشار عمومی کد با مجوز متن‌باز و انتشار ایستای رابط در دامنهٔ free tier به‌طور صریح مجاز است؛ auto-publish روی push خاموش می‌ماند. GitHub workflow، API/Worker، resource ابری جدید، ایمیل واقعی یا اجرای زمان‌بندی‌شده تا دسترسی/راز/آزمون مناسب فعال نمی‌شود.
 
 ## معیارهای پذیرش محلی
 

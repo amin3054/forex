@@ -18,14 +18,14 @@ import { TARGET_ASSETS } from '../lib/presentation';
 import { postApiData } from '../lib/api';
 import { useApiResource, type ApiResource } from '../lib/useApiResource';
 
-interface PageAccessProps { authenticated: boolean; onLogin: () => void }
+interface PageAccessProps { authenticated: boolean; loginEnabled: boolean; onLogin: () => void }
 interface SourceStatus {
   source_id: string; display_name: string; source_kind: 'official' | 'news' | 'calendar';
   access_mode: string; enabled: boolean; status: string; last_checked_at: number | null; last_success_at: number | null;
 }
 
-function ResourceNotice<T>({ resource, authenticated, onLogin }: { resource: ApiResource<T>; authenticated: boolean; onLogin: () => void }) {
-  if (!authenticated) return <section className="panel large-empty-panel"><EmptyState icon={LockKeyhole} title="ورود مدیر لازم است" description="داده‌های شخصی و تاریخچهٔ سامانه فقط از API محافظت‌شده و پس از تأیید نشست خوانده می‌شوند." /><button className="button button--outline" type="button" onClick={onLogin}>ورود مدیر</button></section>;
+function ResourceNotice<T>({ resource, authenticated, loginEnabled, onLogin }: { resource: ApiResource<T>; authenticated: boolean; loginEnabled: boolean; onLogin: () => void }) {
+  if (!authenticated) return <section className="panel large-empty-panel"><EmptyState icon={LockKeyhole} title="دادهٔ محافظت‌شده" description="برای مشاهدهٔ داده‌ها، API و نشست مدیر باید در دسترس باشند؛ این انتشار هنوز API زنده ندارد." /><button className="button button--outline" type="button" onClick={onLogin} disabled={!loginEnabled}>ورود مدیر</button></section>;
   if (resource.loading) return <section className="panel large-empty-panel"><EmptyState icon={Database} title="در حال دریافت از API" description="پاسخ محلی در حال بررسی است؛ تا دریافت آن هیچ داده‌ای حدس زده نمی‌شود." /></section>;
   if (resource.error) return <section className="panel large-empty-panel" role="alert"><EmptyState icon={ShieldAlert} title="داده دریافت نشد" description={resource.error} /><button className="button button--outline" type="button" onClick={resource.refresh}>تلاش دوباره</button></section>;
   return null;
@@ -70,7 +70,7 @@ export function CalendarPage(props: PageAccessProps) {
 
 export function MarketsPage(props: PageAccessProps) {
   const resource = useApiResource<{ items: MarketAssetSummary[] }>('/api/v1/markets/assets', props.authenticated);
-  const notice = props.authenticated && (resource.loading || resource.error) ? <ResourceNotice resource={resource} {...props} /> : null;
+  const notice = !props.authenticated || resource.loading || resource.error ? <ResourceNotice resource={resource} {...props} /> : null;
   const bySymbol = new Map((resource.data?.items ?? []).map((item) => [item.symbol, item]));
   const quotes = resource.data?.items ?? [];
   const freshCount = quotes.filter((item) => item.freshness === 'fresh').length;
@@ -137,6 +137,6 @@ export function SettingsPage(props: PageAccessProps) {
       </section>
     </div>
     <ResourceNotice resource={resource} {...props} />
-    <section className="source-note source-note--settings"><div className="source-note__icon"><LockKeyhole size={16} /></div><div><strong>تغییر تنظیمات نیازمند نشست مدیر</strong><span>در نسخهٔ محلی این نما فقط‌خواندنی است؛ رازها و کلیدها در رابط یا bundle قرار نمی‌گیرند.</span></div><button className="button button--outline" type="button" onClick={props.onLogin}>ورود مدیر</button></section>
+        <section className="source-note source-note--settings"><div className="source-note__icon"><LockKeyhole size={16} /></div><div><strong>تغییر تنظیمات نیازمند نشست مدیر</strong><span>این نما فقط‌خواندنی است؛ رازها و کلیدها در رابط یا bundle قرار نمی‌گیرند.</span></div><button className="button button--outline" type="button" onClick={props.onLogin} disabled={!props.loginEnabled}>ورود مدیر</button></section>
   </>;
 }

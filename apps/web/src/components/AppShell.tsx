@@ -37,6 +37,7 @@ const routeNames = new Map(navigation.map((item) => [item.to, item.title]));
 interface AppShellProps {
   children: React.ReactNode;
   apiHealth: ApiHealth;
+  loginEnabled: boolean;
   previewMode: boolean;
   onRefresh: () => void;
   onLogin: () => void;
@@ -44,7 +45,7 @@ interface AppShellProps {
   authenticated?: boolean;
 }
 
-export function AppShell({ children, apiHealth, previewMode, onRefresh, onLogin, onLogout, authenticated = false }: AppShellProps) {
+export function AppShell({ children, apiHealth, loginEnabled, previewMode, onRefresh, onLogin, onLogout, authenticated = false }: AppShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [clock, setClock] = useState(() => tehranDateTime(new Date()));
   const location = useLocation();
@@ -92,7 +93,7 @@ export function AppShell({ children, apiHealth, previewMode, onRefresh, onLogin,
         </div>
         <div className="sidebar-footer">
           <span className="version-mark">FIC <i>·</i> 0.2</span>
-          <span>نسخهٔ محلی</span>
+          <span>{previewMode ? 'نسخهٔ محلی' : 'نسخهٔ وب'}</span>
         </div>
       </aside>
 
@@ -111,7 +112,7 @@ export function AppShell({ children, apiHealth, previewMode, onRefresh, onLogin,
               <b>{clock.time}</b>
               <small>تهران</small>
             </div>
-            <span className={`connection-pill connection-pill--${apiHealth}`} title={apiHealth === 'online' ? 'پاسخ سلامت از API محلی دریافت شد' : apiHealth === 'offline' ? 'API محلی پاسخ نمی‌دهد' : 'در حال بررسی API'}>
+            <span className={`connection-pill connection-pill--${apiHealth}`} title={apiHealth === 'online' ? 'پاسخ سلامت از API دریافت شد' : apiHealth === 'offline' ? 'API پاسخ نمی‌دهد' : 'در حال بررسی API'}>
               <span className="status-dot" />
               {apiHealth === 'online' ? 'API پاسخ‌گو' : apiHealth === 'offline' ? 'API در دسترس نیست' : 'اتصال…'}
             </span>
@@ -123,8 +124,8 @@ export function AppShell({ children, apiHealth, previewMode, onRefresh, onLogin,
                 <LockKeyhole size={15} /> <span>خروج</span>
               </button>
             ) : (
-              <button className="button button--login" type="button" onClick={onLogin}>
-                <LockKeyhole size={15} /> <span>ورود مدیر</span>
+              <button className="button button--login" type="button" onClick={onLogin} disabled={!loginEnabled} title={loginEnabled ? 'ورود مدیر' : 'ورود تا اتصال API و پیکربندی احراز هویت در دسترس نیست'}>
+                <LockKeyhole size={15} /> <span>{loginEnabled ? 'ورود مدیر' : 'ورود غیرفعال'}</span>
               </button>
             )}
           </div>
@@ -132,7 +133,7 @@ export function AppShell({ children, apiHealth, previewMode, onRefresh, onLogin,
 
         <div className="environment-strip">
           <span className="environment-strip__mark"><CircleHelp size={14} /></span>
-          <span>{previewMode ? 'پیش‌نمایش محلیِ فقط‌خواندنی' : 'پوستهٔ محلی؛ دادهٔ زنده هنوز پیکربندی نشده'}</span>
+          <span>{previewMode ? 'پیش‌نمایش محلیِ فقط‌خواندنی' : apiHealth === 'offline' ? 'نسخهٔ وب ایستا؛ API در دسترس نیست' : apiHealth === 'checking' ? 'در حال بررسی API' : 'API متصل'}</span>
           <span className="environment-strip__divider" />
           <span>خبر، تقویم و quote ساختگی نمایش داده نمی‌شود.</span>
           <span className="environment-strip__right"><span className="status-dot status-dot--muted" /> منابع و Relay خاموش</span>
