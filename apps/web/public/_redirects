@@ -1,2 +1,2 @@
-/api/* /api-not-configured.json 404
+/api/* /api-not-configured.json 302
 /* /index.html 200
