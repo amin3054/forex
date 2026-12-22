@@ -1,0 +1,36 @@
+# Dependencies and generated output
+node_modules/
+.pnpm-store/
+dist/
+build/
+coverage/
+.turbo/
+
+# Local Cloudflare development
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local market/backup data
+apps/relay/data/
+*.sqlite
+*.sqlite3
+*.db
+*.sql.gz
+*.dump
+backups/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

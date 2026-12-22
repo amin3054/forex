@@ -1,0 +1,21 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "forex-intelligence-local-only",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-22",
+  "vars": {
+    "APP_ENV": "local",
+    "COOKIE_MODE": "local",
+    "LOCAL_READ_ONLY_PREVIEW": "true",
+    "INGEST_ENABLED": "false",
+    "AI_ENABLED": "false"
+  },
+  "d1_databases": [
+    {
+      "binding": "FIC_DB",
+      "database_name": "forex-intelligence-local-only",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

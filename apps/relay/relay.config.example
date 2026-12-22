@@ -1,0 +1,10 @@
+# Copy values into process-scoped environment only after an operator authorizes a real endpoint.
+# Do not commit real tokens, Worker URLs, or account-specific configuration.
+RELAY_PORT=8765
+RELAY_LOCAL_TOKEN=REPLACE_WITH_DISTINCT_LOCAL_EA_TOKEN_AT_LEAST_32_CHARACTERS
+RELAY_UPSTREAM_TOKEN=REPLACE_WITH_SEPARATE_AUTHORIZED_WORKER_TOKEN
+RELAY_UPSTREAM_URL=https://REPLACE_WITH_APPROVED_WORKER_HOST/api/v1/ingest/mt5/quotes
+RELAY_UPSTREAM_ALLOWED_HOSTS=REPLACE_WITH_APPROVED_WORKER_HOST
+RELAY_STATE_FILE=./data/replay-state.json
+# Optional subset of the fixed 12-symbol allowlist; the default is all 12.
+# RELAY_ALLOWED_SYMBOLS=EURUSD,USDJPY

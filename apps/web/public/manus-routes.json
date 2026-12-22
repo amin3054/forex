@@ -1,0 +1,11 @@
+{
+  "routes": [
+    { "path": "/", "title": "نمای کلی" },
+    { "path": "/stories", "title": "داستان‌ها" },
+    { "path": "/calendar", "title": "تقویم اقتصادی" },
+    { "path": "/markets", "title": "بازارها" },
+    { "path": "/alerts", "title": "هشدارها" },
+    { "path": "/sources", "title": "منابع" },
+    { "path": "/settings", "title": "تنظیمات" }
+  ]
+}

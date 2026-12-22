@@ -1,0 +1,25 @@
+{
+  "name": "forex-intelligence-cockpit",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Persian, read-only financial intelligence cockpit",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.13.0 <23"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail -n API,WEB -c green,blue \"pnpm --filter @fic/api dev\" \"pnpm --filter @fic/web dev\"",
+    "dev:web": "pnpm --filter @fic/web dev",
+    "dev:api": "pnpm --filter @fic/api dev",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "build": "pnpm -r --if-present build",
+    "check": "pnpm typecheck && pnpm test && pnpm build",
+    "db:migrate:local": "pnpm --filter @fic/api db:migrate:local"
+  },
+  "dependencies": {
+    "@types/node": "^22.20.8",
+    "concurrently": "10.1.0",
+    "typescript": "7.1.2"
+  }
+}

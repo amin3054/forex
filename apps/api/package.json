@@ -1,0 +1,23 @@
+{
+  "name": "@fic/api",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --ip 127.0.0.1 --port 8787 --config wrangler.jsonc",
+    "build": "wrangler deploy --dry-run --outdir ./dist --config wrangler.jsonc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply FIC_DB --local --config wrangler.jsonc"
+  },
+  "dependencies": {
+    "@fic/contracts": "workspace:*",
+    "hono": "5.0.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261217.1",
+    "vitest": "5.1.2",
+    "wrangler": "4.176.0"
+  }
+}
